@@ -11,18 +11,34 @@ public class PlanetTests
     public void Test_CalculateGravity_ReturnsCorrectCalculation()
     {
         // Arrange
-        //Planet earth = new("Earth", 12742, 149600000, 1);
+        Planet earth = new Planet("Earth", 12742, 149600000, 1);
         double mass = 1000;
-        //double expectedGravity = mass * 6.67430e-11 / Math.Pow(earth.Diameter / 2, 2);
+        double radius = earth.Diameter / 2.0;
+        double expectedGravity = mass * 6.67430e-11 / (radius * radius);
 
         // Act
+        double actualGravity = earth.CalculateGravity(mass);
 
         // Assert
+        Assert.That(actualGravity, Is.EqualTo(expectedGravity).Within(1e-12));
     }
 
     [Test]
     public void Test_GetPlanetInfo_ReturnsCorrectInfo()
     {
-        // TODO: finish test
+        // Arrange
+        Planet mars = new Planet("Mars", 6779, 227900000, 2);
+
+        string expectedInfo =
+@"Planet: Mars
+Diameter: 6779 km
+Distance from the Sun: 227900000 km
+Number of Moons: 2";
+
+        // Act
+        string actualInfo = mars.GetPlanetInfo();
+
+        // Assert
+        Assert.That(actualInfo, Is.EqualTo(expectedInfo));
     }
 }
